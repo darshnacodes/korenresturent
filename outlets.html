@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlets - MyeongDong Topokki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Titan+One&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .btn-red {
+            background-color: #FF0000;
+            transition: all 0.3s ease;
+        }
+        .btn-red:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 0, 0, 0.3);
+        }
+        .outlet-card {
+            transition: all 0.3s ease;
+        }
+        .outlet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-banner-title {
+            font-family: 'Fredoka One', 'Titan One', sans-serif;
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #FFD700;
+            text-shadow: 
+                4px 4px 0px #00CED1,
+                8px 8px 0px rgba(0, 206, 209, 0.5);
+            line-height: 1.1;
+            margin: 0;
+            padding: 0;
+        }
+        @media (max-width: 768px) {
+            .hero-banner-title {
+                text-shadow: 
+                    3px 3px 0px #00CED1,
+                    6px 6px 0px rgba(0, 206, 209, 0.5);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sticky Navbar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+                    <img src="logo.png" alt="MyeongDong Topokki Logo" class="w-12 h-12 sm:w-14 sm:h-14 object-contain">
+                    <span class="hidden sm:inline font-bold text-lg sm:text-xl text-gray-800">MyeongDong Topokki</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Home</a>
+                    <a href="menu.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Menu</a>
+                    <a href="index.html#about" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">About Us</a>
+                    <a href="outlets.html" class="px-4 py-2 text-red-600 font-medium border-b-2 border-red-600">Outlets</a>
+                    <a href="franchise.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Franchise</a>
+                    <a href="index.html#contact" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Contact Us</a>
+                </div>
+
+                <!-- CTA Button (Desktop) -->
+                <div class="hidden lg:flex">
+                    <button class="btn-red text-white px-6 py-2 rounded-lg font-bold">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Outlet's Location
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button class="btn-red text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4">
+                <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Home</a>
+                <a href="menu.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Menu</a>
+                <a href="index.html#about" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">About Us</a>
+                <a href="outlets.html" class="block px-4 py-2 text-red-600 bg-red-50 font-semibold">Outlets</a>
+                <a href="franchise.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Franchise</a>
+                <a href="index.html#contact" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-red-600 via-red-500 to-yellow-500 py-16 sm:py-32 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/4 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="hero-banner-title mb-4">Our Outlets</h1>
+                <p class="text-lg sm:text-xl text-gray-100">Visit us at your nearest location</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outlets Grid Section -->
+    <section class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="region-filter active px-6 py-3 rounded-full font-bold transition bg-red-600 text-white" data-region="all">
+                    All Outlets
+                </button>
+                <button class="region-filter px-6 py-3 rounded-full font-bold transition bg-gray-200 text-gray-700 hover:bg-red-600 hover:text-white" data-region="kuala-lumpur">
+                    Kuala Lumpur
+                </button>
+                <button class="region-filter px-6 py-3 rounded-full font-bold transition bg-gray-200 text-gray-700 hover:bg-red-600 hover:text-white" data-region="selangor">
+                    Selangor
+                </button>
+                <button class="region-filter px-6 py-3 rounded-full font-bold transition bg-gray-200 text-gray-700 hover:bg-red-600 hover:text-white" data-region="johor">
+                    Johor
+                </button>
+                <button class="region-filter px-6 py-3 rounded-full font-bold transition bg-gray-200 text-gray-700 hover:bg-red-600 hover:text-white" data-region="penang">
+                    Penang
+                </button>
+            </div>
+
+            <!-- Outlets Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- KUALA LUMPUR OUTLETS -->
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" data-region="kuala-lumpur">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Pavilion KL</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 4, Pavilion Kuala Lumpur, 168 Jln Bukit Bintang
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 3-2117 8960
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.1s;" data-region="kuala-lumpur">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Sunway Pyramid</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 2, Sunway Pyramid, 3 Jln PJU 8/3A
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 3-7499 2000
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 11:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SELANGOR OUTLETS -->
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.2s;" data-region="selangor">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">1 Utama</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 2, 1 Utama Shopping Centre, Selangor
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 3-7725 8888
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:30 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.3s;" data-region="selangor">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">The Curve</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 3, The Curve, Petaling Jaya
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 3-7965 8866
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- JOHOR OUTLETS -->
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.4s;" data-region="johor">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Mid Valley Southkey</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 2, Mid Valley Southkey, Johor Bahru
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 7-331 8000
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:30 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.5s;" data-region="johor">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Aeon Mall JB</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 2, Aeon Mall Johor Bahru
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 7-286 8888
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PENANG OUTLETS -->
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.6s;" data-region="penang">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Gurney Plaza</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 3, Gurney Plaza, Penang
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 4-222 2288
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+
+                <div class="outlet-card bg-white rounded-lg overflow-hidden shadow-lg border-t-4 border-red-600 fade-in" style="animation-delay: 0.7s;" data-region="penang">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Penang Plaza</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            Level 2, Penang Plaza, Penang
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            +60 4-261 8888
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            <i class="fas fa-clock text-red-600 mr-2"></i>
+                            10:00 AM - 10:00 PM
+                        </p>
+                        <button class="w-full btn-red text-white py-2 rounded-lg font-bold">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-red-600 to-red-700 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-white">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Can't Find Your Nearest Outlet?</h2>
+                <p class="text-lg mb-8 text-gray-100">Contact us and we'll help you locate the closest branch</p>
+                <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                    <i class="fas fa-envelope mr-2"></i>Contact Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- About Footer -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">M</span>
+                        </div>
+                        <span class="font-bold text-xl">MyeongDong Topokki</span>
+                    </div>
+                    <p class="text-gray-400">The #1 Fast Casual Korean Restaurant in Southeast Asia</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-red-400 transition">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-red-400 transition">Menu</a></li>
+                        <li><a href="index.html#about" class="hover:text-red-400 transition">About Us</a></li>
+                        <li><a href="franchise.html" class="hover:text-red-400 transition">Franchise</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Contact Us</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-red-600 text-xl"></i>
+                            <span>+60 12-520 0863</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-red-600 text-xl"></i>
+                            <span>info@myeongdongtopokki.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex justify-center items-center gap-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-center text-gray-400 border-t border-gray-800 pt-8">
+                    <p>&copy; 2024 MyeongDong Topokki. All rights reserved.</p>
+                    <p class="text-sm mt-2">Designed with <span class="text-red-600">❤</span> for Korean food lovers</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const regionFilters = document.querySelectorAll('.region-filter');
+        const outletCards = document.querySelectorAll('.outlet-card');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Region Filter
+        regionFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const region = btn.dataset.region;
+
+                // Update active button
+                regionFilters.forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-red-600', 'text-white');
+
+                // Filter cards
+                outletCards.forEach(card => {
+                    const cardRegion = card.dataset.region;
+                    if (region === 'all' || cardRegion === region) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.classList.add('fade-in'), 0);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

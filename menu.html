@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - MyeongDong Topokki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            background: #c00000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255,255,255,0.08), transparent 8%),
+                radial-gradient(circle at 85% 10%, rgba(255,255,255,0.06), transparent 7%),
+                radial-gradient(circle at 25% 80%, rgba(255,255,255,0.06), transparent 8%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05), transparent 8%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 24px);
+        }
+        .section-title {
+            font-family: 'Fredoka One', sans-serif;
+            color: #FFD700;
+            text-shadow:
+                4px 4px 0px #00CED1,
+                8px 8px 0px rgba(0, 206, 209, 0.5);
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            text-align: center;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #fff;
+            opacity: 0.85;
+            margin-top: 0.75rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(180px, 1fr));
+            gap: 1.6rem;
+            align-items: start;
+            justify-items: center;
+        }
+        /* Use plain images with captions (no card boxes) */
+        .menu-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            text-align: center;
+            transition: none;
+            backdrop-filter: none;
+            max-width: 280px;
+            width: 100%;
+        }
+        .menu-card:hover {
+            transform: none;
+            border-color: transparent;
+            box-shadow: none;
+        }
+        .menu-card img {
+            width: auto;
+            max-width: 220px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: none;
+            display: block;
+            margin: 0 auto;
+        }
+        .menu-card h3 {
+            margin: 0.75rem 0 0.25rem;
+            font-size: 1rem;
+            color: #fff;
+            line-height: 1.2;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .menu-card .meta {
+            font-size: 0.82rem;
+            color: #FFD700;
+            margin-bottom: 0.85rem;
+            opacity: 1;
+        }
+        .menu-card .price {
+            font-size: 1.05rem;
+            color: #ffd600;
+            font-weight: 800;
+        }
+        .max-width {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .hero {
+            padding: 5rem 0 1.5rem;
+            position: relative;
+            text-align: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-35%);
+            filter: blur(6px);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .nav a { text-decoration: none; color: #fff; }
+        .nav .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        .nav .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        .nav-links a:hover { color: #ffeb3b; }
+        .hero-title {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+        .hero-banner-title {
+            font-family: 'Fredoka One', 'Titan One', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #FFD700;
+            text-shadow: 4px 4px 0px #00CED1, 8px 8px 0px rgba(0,206,209,0.5);
+            line-height: 1.05;
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase;
+        }
+        .hero-title .korean {
+            font-size: clamp(2rem, 4vw, 3.75rem);
+            color: #FFD700;
+            text-shadow: 4px 4px 0px #00CED1, 8px 8px 0px rgba(0,206,209,0.5);
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase;
+        }
+        .section-header {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .section-icon {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 0.35rem rgba(0,0,0,0.16));
+        }
+        .section-header::after {
+            content: '';
+            width: 140px;
+            height: 1px;
+            background: rgba(255,255,255,0.25);
+            margin-top: 0.85rem;
+        }
+        .divider {
+            width: 72px;
+            height: 6px;
+            margin: 1.5rem auto 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ffff00, #ff8a00);
+        }
+        .section-cluster {
+            padding: 3rem 0 4rem;
+        }
+        .kids-section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            background: rgba(255,255,255,0.02);
+            overflow: hidden;
+        }
+        .kids-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 12% 25%, rgba(255,255,255,0.08), transparent 16%),
+                              radial-gradient(circle at 88% 12%, rgba(255,255,255,0.06), transparent 18%);
+            pointer-events: none;
+        }
+        .kids-layout {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) minmax(480px, 1.8fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .kids-copy {
+            z-index: 1;
+            text-align: left;
+        }
+        .kids-heading {
+            font-family: 'Fredoka One', sans-serif;
+            color: #FFD700;
+            text-shadow: 4px 4px 0px #00CED1, 8px 8px 0px rgba(0,206,209,0.5);
+            font-size: clamp(4rem, 8vw, 7rem);
+            letter-spacing: 0.14em;
+            line-height: 0.9;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .kids-subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            max-width: 360px;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+        .kids-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            justify-items: center;
+            z-index: 1;
+        }
+        .kids-item {
+            padding-top: 1.25rem;
+        }
+        .kids-item img {
+            max-width: 260px;
+            width: 100%;
+        }
+        .kids-item h3 {
+            margin: 1rem 0 0.4rem;
+            font-size: 1.05rem;
+        }
+        .kids-item .meta {
+            font-size: 0.84rem;
+            color: #FFD700;
+            margin-bottom: 0;
+        }
+        .small-text {
+            font-size: 0.92rem;
+            opacity: 0.8;
+        }
+        .mobile-hidden { display: none; }
+        @media (max-width: 1280px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+            .menu-card img { max-width: 190px; }
+        }
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+            .menu-card img { max-width: 180px; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding-top: 3.25rem; }
+            .hero::before { width: 180px; height: 180px; top: -18%; }
+            .nav { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .nav-links { justify-content: flex-start; }
+            .menu-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.2rem;
+            }
+            .menu-card img { max-width: 160px; }
+            .section-title { font-size: 3rem; }
+        }
+        @media (max-width: 520px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .menu-card img { max-width: 100%; }
+        }
+        .soft-icon {
+            position: absolute;
+            width: 92px;
+            height: 92px;
+            opacity: 0.28;
+            pointer-events: none;
+            filter: blur(0.5px);
+        }
+        .soft-icon.top-left { top: 12%; left: 4%; }
+        .soft-icon.top-right { top: 10%; right: 4%; }
+        .soft-icon.bottom-left { bottom: 8%; left: 3%; }
+        .soft-icon.bottom-right { bottom: 8%; right: 3%; }
+    </style>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center hover:opacity-80 transition-opacity">
+                    <img src="logo.png" alt="MyeongDong Topokki Logo" class="w-14 h-14 sm:w-16 sm:h-16 object-contain">
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Home</a>
+                    <a href="menu.html" class="px-4 py-2 text-red-600 font-medium transition border-b-2 border-red-600">Menu</a>
+                    <a href="index.html#about" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">About Us</a>
+                    <a href="outlets.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Outlets</a>
+                    <a href="franchise.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Franchise</a>
+                    <a href="index.html#contact" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Contact Us</a>
+                </div>
+
+                <div class="hidden lg:flex">
+                    <a href="outlets.html" class="btn-red text-white px-6 py-2 rounded-lg font-bold">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Outlet's Location
+                    </a>
+                </div>
+
+                <div class="lg:hidden flex items-center space-x-4">
+                    <a href="outlets.html" class="btn-red text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden pb-4">
+                <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Home</a>
+                <a href="menu.html" class="block px-4 py-2 text-red-600 bg-red-50 font-semibold">Menu</a>
+                <a href="index.html#about" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">About Us</a>
+                <a href="outlets.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Outlets</a>
+                <a href="franchise.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Franchise</a>
+                <a href="index.html#contact" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-title">
+            <span class="korean">우리 메뉴</span>
+            <h1 class="hero-banner-title">OUR MENU</h1>
+        </div>
+       
+        <div class="divider"></div>
+    </section>
+
+    <section class="section-cluster">
+        <div class="max-width">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    
+                    <h2 class="section-title">MDT VALUE MEAL</h2>
+                </div>
+                
+            </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Bulgogi Chi-Ken with Rice">
+                    <h3>Bulgogi Chi-Ken with Rice</h3>
+                    <p class="meta">불고기치킨덮밥 (Stir-Fry Marinated Chicken With Rice)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Bulgogi Beef with Rice">
+                    <h3>Bulgogi Beef with Rice</h3>
+                    <p class="meta">불고기비프덮밥 (Stir-Fry Marinated Beef With Rice)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Dakgalbi Chi-Ken with Rice">
+                    <h3>Dakgalbi Chi-Ken with Rice</h3>
+                    <p class="meta">닭갈비치킨덮밥 (Spicy Stir-Fry Chicken Rice)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Cheesy Dakgalbi Chi-Ken">
+                    <h3>Cheesy Dakgalbi Chi-Ken</h3>
+                    <p class="meta">치즈닭갈비치킨덮밥 (Spicy Stir-Fry Chicken Rice Cheese)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Hangul Chi-Ken Deopbap">
+                    <h3>Hangul Chi-Ken Deopbap</h3>
+                    <p class="meta">한글치킨덮밥 (Fried Chicken Rice)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="MDT Chick-Yun">
+                    <h3>MDT Chick-Yun</h3>
+                    <p class="meta">치킨라면 (Fried Chicken Ramyun)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="MDT Chez Jeu Ramyun">
+                    <h3>MDT Chez Jeu Ramyun</h3>
+                    <p class="meta">치즈라면 (Cheese Ramyun)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Jjamppong">
+                    <h3>Jjamppong</h3>
+                    <p class="meta">짬뽕 (Spicy Seafood Ramyun)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Rabokki">
+                    <h3>Rabokki</h3>
+                    <p class="meta">라볶이 (Ramyun & Topokki)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mtdvalue.png" alt="Rabokki Cheese">
+                    <h3>Rabokki Cheese</h3>
+                    <p class="meta">라볶이치즈 (Ramyun & Topokki Cheese)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cluster kids-section">
+        <div class="max-width kids-layout">
+            <div class="kids-copy">
+                <div class="section-title-wrap">
+                    <img class="section-icon" src="menu/kids.png" alt="Kids meal icon">
+                    <h2 class="section-title kids-heading">MDT KIDS MEAL</h2>
+                </div>
+                <p class="section-subtitle kids-subtitle">꼬마밥 / 치키디 (Kiddie meals with cheesy sides for little guests)</p>
+            </div>
+            <div class="kids-gallery">
+                <article class="menu-card kids-item">
+                    <img src="menu/kids.png" alt="Kiddie Bap">
+                    <h3>Kiddie Bap</h3>
+                    <p class="meta">꼬마밥 (Kiddie Rice Roll with Cheesy Fries)</p>
+                </article>
+                <article class="menu-card kids-item">
+                    <img src="menu/kids.png" alt="Chi-Kiddie">
+                    <h3>Chi-Kiddie</h3>
+                    <p class="meta">치키디 (Fried Chicken with Cheesy Fries)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cluster">
+        <div class="max-width">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    
+                    <h2 class="section-title">MDT TOPOKKI</h2>
+                </div>
+                
+            </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="menu/mdttipokki.png" alt="Odeng">
+                    <h3>Odeng</h3>
+                    <p class="meta">오뎅 (Fish Cake)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mdttipokki.png" alt="Red Odeng">
+                    <h3>Red Odeng</h3>
+                    <p class="meta">레드오뎅 (Spicy Fish Cake)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mdttipokki.png" alt="Chez Jeu Corn Sausage">
+                    <h3>Chez Jeu Corn Sausage</h3>
+                    <p class="meta">치즈콘소시지 (Corn Sausage with Cheese)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mdttipokki.png" alt="Kimchi">
+                    <h3>Kimchi</h3>
+                    <p class="meta">김치 (Fermented Veggie)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/mdttipokki.png" alt="Chi-Ken Porridge">
+                    <h3>Chi-Ken Porridge</h3>
+                    <p class="meta">치킨죽 (Chicken Porridge)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cluster">
+        <div class="max-width">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    
+                    <h2 class="section-title">MDT CHI-KEN</h2>
+                </div>
+                
+            </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Hangul Chi-Ken">
+                    <h3>Hangul Chi-Ken</h3>
+                    <p class="meta">한글치킨 (Original Fried Chicken)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png"alt="Chi-Ken Special">
+                    <h3>Chi-Ken Special</h3>
+                    <p class="meta">치킨스페셜 (Fried Chicken Special)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Honey Soy Garlic Chi-Ken">
+                    <h3>Honey Soy Garlic Chi-Ken</h3>
+                    <p class="meta">허니간장마늘치킨 (Honey Soy Garlic Fried Chicken)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Yangnyeom Chi-Ken">
+                    <h3>Yangnyeom Chi-Ken</h3>
+                    <p class="meta">양념치킨 (Spicy Korean Fried Chicken)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Hangul Wings & Drumettes">
+                    <h3>Hangul Wings & Drumettes</h3>
+                    <p class="meta">윙 & 드럼 (Original Fried Chicken Wings & Drumettes)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Honey Soy Garlic Wings & Drumettes">
+                    <h3>Honey Soy Garlic Wings & Drumettes</h3>
+                    <p class="meta">허니간장윙&amp;드럼 (Honey Soy Garlic Chicken Wings & Drumettes)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Yangnyeom Wings & Drumettes">
+                    <h3>Yangnyeom Wings & Drumettes</h3>
+                    <p class="meta">양념윙&amp;드럼 (Spicy Fried Chicken Wings & Drumettes)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Yangnyeom Wings & Drumettes">
+                    <h3>Yangnyeom Wings & Drumettes</h3>
+                    <p class="meta">양념윙&amp;드럼 (Spicy Fried Chicken Wings & Drumettes)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Yangnyeom Wings & Drumettes">
+                    <h3>Yangnyeom Wings & Drumettes</h3>
+                    <p class="meta">양념윙&amp;드럼 (Spicy Fried Chicken Wings & Drumettes)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/friedchiekn.png" alt="Yangnyeom Wings & Drumettes">
+                    <h3>Yangnyeom Wings & Drumettes</h3>
+                    <p class="meta">양념윙&amp;드럼 (Spicy Fried Chicken Wings & Drumettes)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cluster">
+        <div class="max-width">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    
+                    <h2 class="section-title">MDT STREETFOOD</h2>
+                </div>
+                
+            </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="menu/streetfood.png" alt="Cheesy Fries">
+                    <h3>Cheesy Fries</h3>
+                    <p class="meta">치즈감자튀김 (Cheesy Fries)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/streetfood.png" alt="Chi-Ken Mandu">
+                    <h3>Chi-Ken Mandu</h3>
+                    <p class="meta">치킨만두 (Chicken Dumpling)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/streetfood.png" alt="Kimali">
+                    <h3>Kimali</h3>
+                    <p class="meta">김말이 (Fried Seaweed Glass Noodle Roll)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/streetfood.png" alt="Hotteok">
+                    <h3>Hotteok</h3>
+                    <p class="meta">호떡 (Sweet Filled Korean Pancake)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/streetfood.png" alt="Chokoli Hotteok">
+                    <h3>Chokoli Hotteok</h3>
+                    <p class="meta">초코호떡 (Chocolate Filled Korean Pancake)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cluster">
+        <div class="max-width">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                   
+                    <h2 class="section-title">MDT DRINKS</h2>
+                </div>
+                
+            </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Kape Latte">
+                    <h3>Kape Latte</h3>
+                    <p class="meta">카페라떼 (Latte)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/drink.png" alt="Kape Latte">
+                    <h3>Kape Latte</h3>
+                    <p class="meta">카페라떼 (Latte)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/drink.png" alt="Kape Latte">
+                    <h3>Kape Latte</h3>
+                    <p class="meta">카페라떼 (Latte)</p>
+                </article>
+                 <article class="menu-card">
+                    <img src="menu/drink.png" alt="Kape Latte">
+                    <h3>Kape Latte</h3>
+                    <p class="meta">카페라떼 (Latte)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Kape Moka">
+                    <h3>Kape Moka</h3>
+                    <p class="meta">카페모카 (Mocha)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Chokoli">
+                    <h3>Chokoli</h3>
+                    <p class="meta">초콜릿 (Chocolate)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Amelikano">
+                    <h3>Amelikano</h3>
+                    <p class="meta">아메리카노 (Americano)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Milkeu Ti">
+                    <h3>Milkeu Ti</h3>
+                    <p class="meta">밀크티 (Korean Milk Tea)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Heoni Laemon">
+                    <h3>Heoni Laemon</h3>
+                    <p class="meta">허니레몬 (Honey Lemon)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Peach Tea">
+                    <h3>Peach Tea</h3>
+                    <p class="meta">복숭아차 (Peach Tea)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Green Tea">
+                    <h3>Green Tea</h3>
+                    <p class="meta">녹차 (Green Tea)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Taro-Ly Milk">
+                    <h3>Taro-Ly Milk</h3>
+                    <p class="meta">타로밀크 (Taro Milk)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Matcha">
+                    <h3>Matcha</h3>
+                    <p class="meta">말차 (Matcha)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Watermelon Splash">
+                    <h3>Watermelon Splash</h3>
+                    <p class="meta">수박스플래시 (Watermelon Splash)</p>
+                </article>
+                <article class="menu-card">
+                    <img src="menu/drink.png" alt="Mellow Melonade">
+                    <h3>Mellow Melonade</h3>
+                    <p class="meta">멜로우멜로네이드 (Melonade)</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-900 text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">M</span>
+                        </div>
+                        <span class="font-bold text-xl">MyeongDong Topokki</span>
+                    </div>
+                    <p class="text-gray-400">The #1 Fast Casual Korean Restaurant in Southeast Asia</p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-red-400 transition">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-red-400 transition">Menu</a></li>
+                        <li><a href="index.html#about" class="hover:text-red-400 transition">About Us</a></li>
+                        <li><a href="franchise.html" class="hover:text-red-400 transition">Franchise</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Contact Us</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-red-600 text-xl"></i>
+                            <span>+60 12-520 0863</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-red-600 text-xl"></i>
+                            <span>info@myeongdongtopokki.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex justify-center items-center gap-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+
+                <div class="text-center text-gray-400 border-t border-gray-800 pt-8">
+                    <p>&copy; 2026 MyeongDong Topokki. All rights reserved.</p>
+                    <p class="text-sm mt-2">Designed with <span class="text-red-600">❤</span> for Korean food lovers</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu?.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

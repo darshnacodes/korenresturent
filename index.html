@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyeongDong Topokki - #1 Fast Casual Korean Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Titan+One&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .gradient-red-yellow {
+            background: linear-gradient(135deg, #FF0000 0%, #FFD700 100%);
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .btn-red {
+            background-color: #FF0000;
+            transition: all 0.3s ease;
+        }
+        .btn-red:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 0, 0, 0.3);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-banner-title {
+            font-family: 'Fredoka One', 'Titan One', sans-serif;
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #FFD700;
+            text-shadow: 
+                4px 4px 0px #00CED1,
+                8px 8px 0px rgba(0, 206, 209, 0.5);
+            line-height: 1.1;
+            margin: 0;
+            padding: 0;
+        }
+        @media (max-width: 768px) {
+            .hero-banner-title {
+                text-shadow: 
+                    3px 3px 0px #00CED1,
+                    6px 6px 0px rgba(0, 206, 209, 0.5);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sticky Navbar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center hover:opacity-80 transition-opacity">
+                    <img src="logo.png" alt="MyeongDong Topokki Logo" class="w-14 h-14 sm:w-16 sm:h-16 object-contain">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-red-600 hover:text-red-600 font-medium transition border-b-2 border-red-600">Home</a>
+                    <a href="menu.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Menu</a>
+                    <a href="#about" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">About Us</a>
+                    <a href="outlets.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Outlets</a>
+                    <a href="franchise.html" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Franchise</a>
+                    <a href="#contact" class="px-4 py-2 text-gray-700 hover:text-red-600 font-medium transition">Contact Us</a>
+                </div>
+
+                <!-- CTA Button (Desktop) -->
+                <div class="hidden lg:flex">
+                    <a href="outlets.html" class="btn-red text-white px-6 py-2 rounded-lg font-bold">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Outlet's Location
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center space-x-4">
+                    <a href="outlets.html" class="btn-red text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4">
+                <a href="index.html" class="block px-4 py-2 text-red-600 bg-red-50 font-semibold">Home</a>
+                <a href="menu.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Menu</a>
+                <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">About Us</a>
+                <a href="outlets.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Outlets</a>
+                <a href="franchise.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Franchise Opportunity</a>
+                <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern bg-gradient-to-br from-red-600 via-red-500 to-yellow-500 py-20 sm:py-32 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/4 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="text-white fade-in">
+                    <h1 class="hero-banner-title mb-6">
+                        Authentic Korean Topokki
+                    </h1>
+                    <p class="text-lg sm:text-xl mb-8 text-gray-100">
+                        Experience the taste of Seoul's street food. Served fresh, delicious, and affordable.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition transform hover:scale-105">
+                            <i class="fas fa-utensils mr-2"></i>Order Now
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-red-600 transition">
+                            <i class="fas fa-phone mr-2"></i>Call Us
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <div class="w-[220px] h-[220px] rounded-full flex items-center justify-center shadow-2xl overflow-hidden">
+                        <img src="logo.png" alt="MyeongDong Topokki logo" class="w-[300px] h-[300px] object-cover rounded-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-gray-900 text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center fade-in">
+                    <div class="text-4xl sm:text-5xl font-bold text-yellow-400 mb-2">
+                        <i class="fas fa-fire text-red-500"></i> <span class="animated-counter" data-count-target="5000">0</span>+
+                    </div>
+                    <p class="text-xl text-gray-300">Daily Orders</p>
+                </div>
+                <div class="text-center fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl sm:text-5xl font-bold text-yellow-400 mb-2">
+                        <i class="fas fa-list text-red-500"></i> <span class="animated-counter" data-count-target="100">0</span>+
+                    </div>
+                    <p class="text-xl text-gray-300">Menu & Dishes</p>
+                </div>
+                <div class="text-center fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-4xl sm:text-5xl font-bold text-yellow-400 mb-2">
+                        <i class="fas fa-star text-red-500"></i> #1
+                    </div>
+                    <p class="text-xl text-gray-300">Fast Casual Korean Restaurant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+<section id="menu" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+                Our <span class="text-red-600">Delicious Menu</span>
+            </h2>
+            <div class="w-20 h-1.5 bg-red-600 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Card Template -->
+            <div class="group bg-white rounded-3xl p-3 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4">
+                    <img src="menu/mtdvalue.png" alt="Topokki" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-gray-900">Topokki</h3>
+                    <p class="text-gray-500 text-sm mt-1">Spicy rice cakes with gochujang</p>
+                </div>
+            </div>
+
+            <!-- Repeat this structure for other cards -->
+            <div class="group bg-white rounded-3xl p-3 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4">
+                    <img src="menu/friedchiekn.png" alt="Chicken" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-gray-900">Chicken</h3>
+                    <p class="text-gray-500 text-sm mt-1">Crispy Korean fried chicken</p>
+                </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl p-3 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4">
+                    <img src="menu/streetfood.png" alt="Street Food" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-gray-900">Street Food</h3>
+                    <p class="text-gray-500 text-sm mt-1">Popular Korean street snacks</p>
+                </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl p-3 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4">
+                    <img src="menu/drink.png" alt="Desserts & Drinks" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-gray-900">Desserts & Drinks</h3>
+                    <p class="text-gray-500 text-sm mt-1">Sweet treats & refreshing beverages</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+                <a href="menu.html" class="btn-red inline-flex items-center justify-center text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-lg">
+                    <i class="fas fa-list mr-2"></i>View Full Menu
+                </a>
+            </div>
+    </div>
+</section>
+
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    About <span class="text-red-600">MyeongDong Topokki</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-yellow-500 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-gradient-to-br from-red-500 to-yellow-400 rounded-xl p-8 text-white shadow-lg">
+                    <i class="fas fa-history text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-3xl font-bold mb-4">Our Story</h3>
+                    <p class="text-lg leading-relaxed">
+                        MyeongDong Topokki started since 2014 as a franchise business, serving all range of Korean food from topokki, street food, chicken, value sets meals, kids meals, dessert and drink. MyeongDong Topokki has gained strong market base over the nation over 11 years in the market via offering quality and innovative Korean meals with affordable pricing. We are now the #1 Fast Casual Korean Restaurant in South East Asia.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4 fade-in">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-red-600 text-white">
+                                <i class="fas fa-check text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">11+ Years of Excellence</h3>
+                            <p class="text-gray-600 mt-2">Proven track record in delivering quality Korean cuisine</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 fade-in" style="animation-delay: 0.2s;">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-red-600 text-white">
+                                <i class="fas fa-check text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Authentic Korean Recipes</h3>
+                            <p class="text-gray-600 mt-2">Traditional flavors combined with modern innovation</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 fade-in" style="animation-delay: 0.4s;">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-red-600 text-white">
+                                <i class="fas fa-check text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Affordable Quality</h3>
+                            <p class="text-gray-600 mt-2">Premium taste at prices that won't break the bank</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Section -->
+    <section id="franchise" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    Franchise <span class="text-red-600">Opportunity</span>
+                </h2>
+                <p class="text-lg text-gray-600">Join our thriving network and grow with us</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-yellow-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 text-center card-shadow hover:shadow-2xl transition fade-in">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-green-600 text-white mb-6">
+                        <i class="fas fa-check-circle text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Halal Certified</h3>
+                    <p class="text-gray-600">Meet international halal standards ensuring quality and trust</p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 text-center card-shadow hover:shadow-2xl transition fade-in" style="animation-delay: 0.1s;">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-blue-600 text-white mb-6">
+                        <i class="fas fa-megaphone text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Marketing Support</h3>
+                    <p class="text-gray-600">Comprehensive marketing strategies and promotional campaigns</p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-8 text-center card-shadow hover:shadow-2xl transition fade-in" style="animation-delay: 0.2s;">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-purple-600 text-white mb-6">
+                        <i class="fas fa-dollar-sign text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Low Investment</h3>
+                    <p class="text-gray-600">Affordable startup costs with flexible payment options</p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-8 text-center card-shadow hover:shadow-2xl transition fade-in" style="animation-delay: 0.3s;">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-red-600 text-white mb-6">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">High Returns</h3>
+                    <p class="text-gray-600">Proven business model with impressive profit margins</p>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-gradient-to-r from-red-600 to-red-700 rounded-xl p-8 sm:p-12 text-white text-center">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Become a Partner?</h3>
+                <p class="text-lg mb-8 text-gray-100">Join thousands of successful franchisees across Southeast Asia</p>
+                <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                    <i class="fas fa-envelope mr-2"></i>Request Franchise Information
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outlets Section -->
+    <section id="outlets" class="py-16 sm:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                    Our <span class="text-red-600">Outlets</span>
+                </h2>
+                <p class="text-lg text-gray-600">Find us near you</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-yellow-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="bg-white rounded-xl card-shadow p-8 text-center">
+                <i class="fas fa-map-location-dot text-6xl text-red-600 mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Multiple Locations Available</h3>
+                <p class="text-gray-600 mb-6 text-lg">Visit our nearest outlet to enjoy authentic Korean cuisine</p>
+                <button class="btn-red text-white px-8 py-3 rounded-lg font-bold">
+                    <i class="fas fa-map-marker-alt mr-2"></i>View All Outlets
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Footer Section -->
+    <footer id="contact" class="bg-gray-900 text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- About Footer -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">M</span>
+                        </div>
+                        <span class="font-bold text-xl">MyeongDong Topokki</span>
+                    </div>
+                    <p class="text-gray-400">The #1 Fast Casual Korean Restaurant in Southeast Asia</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-red-400 transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-red-400 transition">Menu</a></li>
+                        <li><a href="#about" class="hover:text-red-400 transition">About Us</a></li>
+                        <li><a href="#franchise" class="hover:text-red-400 transition">Franchise</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-yellow-400">Contact Us</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-red-600 text-xl"></i>
+                            <span>+60 12-520 0863</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-red-600 text-xl"></i>
+                            <span>info@myeongdongtopokki.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex justify-center items-center gap-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-center text-gray-400 border-t border-gray-800 pt-8">
+                    <p>&copy; 2024 MyeongDong Topokki. All rights reserved.</p>
+                    <p class="text-sm mt-2">Designed with <span class="text-red-600">❤</span> for Korean food lovers</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        let lastScrollTop = 0;
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // Animated stat counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.animated-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.countTarget, 10) || 0;
+                const duration = target >= 1000 ? 1400 : 1000;
+                const frameTime = 100;
+                const stepCount = Math.ceil(duration / frameTime);
+                const increment = Math.max(1, Math.ceil(target / stepCount));
+                let current = 0;
+
+                const interval = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(interval);
+                    } else {
+                        counter.textContent = current;
+                    }
+                }, frameTime);
+            });
+        }
+
+        animateCounters();
+    </script>
+</body>
+</html>
